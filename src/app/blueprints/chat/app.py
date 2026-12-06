@@ -1,5 +1,5 @@
-from app.models.models import  select, User, ChatSession, Session
-from app.models.models import engine
+from app.models import  select, User, ChatSession, Session
+from app.models import engine
 from flask import Blueprint, session, request, redirect, url_for, jsonify, render_template, current_app
 import traceback
 import json
@@ -27,15 +27,13 @@ def chat():
 @chat_bp.route("/api/update", methods=["POST"])
 def update():
     try:
-        database_session = Session(engine)
-        with database_session as db_session:
-            uid = session["uid"]
-            data = request.get_json()
-            chat_id = data["chat_id"]
-            chat_json = data["msg_dict"]
-            chat_localDate = data["local_date"]
-            chat_manager: ChatManager = ChatManagerClass()
-            chat_manager.update(uid=uid, chat_id=chat_id, chat_json=chat_json, chat_localDate=chat_localDate)
+        uid = session["uid"]
+        data = request.get_json()
+        chat_id = data["chat_id"]
+        chat_json = data["msg_dict"]
+        chat_localDate = data["local_date"]
+        chat_manager: ChatManager = ChatManagerClass()
+        chat_manager.update(uid=uid, chat_id=chat_id, chat_json=chat_json, chat_localDate=chat_localDate)
     except Exception as e:
         print(repr(e), traceback.format_exc())
         return jsonify(status=FAILURE, content=None)

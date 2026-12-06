@@ -9,18 +9,17 @@ dependencies:
 registered ai_interface service
 """
 
-from app.models.models import  select, User, ChatSession, Session
-from app.models.models import engine
+from app.models import  select, User, ChatSession, Session
+from app.models import engine
 from flask import jsonify, current_app
 import traceback
 import json
 from .config import configs
-from app.main import AIInterface
 
 SUCCESS = configs.get("success_status")
 FAILURE = configs.get("failure_status")
 
-ai_interface: AIInterface = current_app.extensions["ai_interface"]
+ai_interface = current_app.extensions["ai_interface"]
 
 class ChatManager:
 
