@@ -15,11 +15,12 @@ from flask import jsonify, current_app
 import traceback
 import json
 from .config import configs
+from app.types import AIInterfaceProtocol, ChatManagerProtocol
 
 SUCCESS = configs.get("success_status")
 FAILURE = configs.get("failure_status")
 
-ai_interface = current_app.extensions["ai_interface"]
+ai_interface: AIInterfaceProtocol = current_app.extensions["ai_interface"]
 
 class ChatManager:
 

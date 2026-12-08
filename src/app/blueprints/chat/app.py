@@ -5,7 +5,7 @@ import traceback
 import json
 from .configs import configs
 #用于静态类型检查器
-from app.types import ChatManager, AIInterface
+from app.types import ChatManagerProtocol, AIInterfaceProtocol
 from config.project_path import STATIC_FOLDER, TEMPLATES_FOLDER
 
 
