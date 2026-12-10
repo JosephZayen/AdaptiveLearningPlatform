@@ -2,20 +2,18 @@
 
 """
 
-import threading
-import time
-import traceback
+from typing import Optional
 from random import randint
 from flask import current_app
-from app.types import AIInterface 
+from app.types import AIInterfaceProtocol
 from app.services.create_textbook.core.config.prompt_config import CHAPTER_USER_PROMPT
 from .config.config import MAX_RETRIES
-from app.services.create_textbook.core.config.types_config import InnerTextbook, InnerChapter, Chapter
+from .config.types_config import Chapter, InnerTextbook
 import concurrent.futures
 
 AIInterfaceClass = current_app.extensions["ai_interface"]
 
-ai_interface: AIInterface = AIInterfaceClass()
+ai_interface: AIInterfaceProtocol = AIInterfaceClass()
 
 def generate_book(chapters_index: list[str], *, textbook_name, sysprompt, model, reasoning_effort="high", extra_body=None) -> InnerTextbook:
     """生成教材(textbook 或coding均可)，并以特定格式返回
@@ -43,16 +41,17 @@ def generate_book(chapters_index: list[str], *, textbook_name, sysprompt, model,
             chapters_index_dict[(index, ch_prompt)] = future.result()
     chapters_index = []        
     for k in sorted(chapters_index_dict.keys()):
-        chapters_index.append(chapters_index_dict[k])
+        chapters_index.append(f"index: {k}" + "\n\n\n\n\n" + chapters_index_dict[k])
     textbook = InnerTextbook(
         name=textbook_name,
-        chapters_index=chapters_index
+        chapters=chapters_index
     )
-    return textbook.model_validate()
+    return textbook
+    
 
     
 
-def chapter_gen(chapter_index, *, sysprompt, model, reasoning_effort="high", extra_body=None) -> Chapter:
+def chapter_gen(chapter_index, *, sysprompt, model, reasoning_effort="high", extra_body=None) -> str:
     client = ai_interface.client
     chapter_user_prompt = CHAPTER_USER_PROMPT.format(chapter_index=chapter_index)
     for i in range(MAX_RETRIES+1):
@@ -68,15 +67,19 @@ def chapter_gen(chapter_index, *, sysprompt, model, reasoning_effort="high", ext
                 stream=False 
             )
             chapter = Chapter.model_validate_json(response.choices[0].message.content)
-            inner_chapter = InnerChapter(
-                macro_explanation = chapter.macro_explanation,
-                deep_explanation = chapter.deep_explanation,
-                problems = chapter.problems,
-                index = chapter
-            )
-            return inner_chapter.model_validate()
+            return f"""
+            macro explanation:
+            {chapter.macro_explanation}
+            deep explanation: 
+            {chapter.deep_explanation}
+            problems:
+            {chapter.problems}
+            """.strip()
         except Exception as e:
             print("type: " + type(e).__name__ + repr(e))
+    raise RuntimeError(
+        f"chapter_gen failed after {MAX_RETRIES + 1} attempts"
+    )
 
 
 

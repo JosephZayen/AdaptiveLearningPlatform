@@ -3,8 +3,7 @@
 """
 
 
-from app.services.create_textbook.core.book_generator import gen_textbook
-from .config.prompt_config import Config, TEXTBOOK_PROMPT, CODING_PROMPT, CHAPTER_USER_PROMPT, OUTPUT_FORMAT
+from .config.prompt_config import TEXTBOOK_PROMPT, CODING_PROMPT, CHAPTER_USER_PROMPT, OUTPUT_FORMAT
 
 
 def format_chapter_prompt(chapter_index):

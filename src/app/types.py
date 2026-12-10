@@ -1,8 +1,9 @@
-from typing import Protocol, Optional
+from typing import Protocol, Optional, Any
 
 class AIInterfaceProtocol(Protocol):
     def __init__(self): ...
     def get_response(self, messages, reasoning) -> str: ...
+    client: Any
 
 class ChatManagerProtocol(Protocol):
     """

@@ -6,6 +6,7 @@ from .base import Base
 if TYPE_CHECKING:
     from .user import User
     from .textbook import Textbook
+    from .chat import ChatSession
 
 
 class Paper(Base):

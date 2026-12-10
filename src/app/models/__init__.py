@@ -9,7 +9,7 @@ from .textbook import Textbook, Chapter
 from .user import User
 from typing import Optional
 
-def init_db(url: Optional[str] ="sqlite:///instance.sqlite") -> Engine:
+def init_db(url: str = "sqlite:///instance.sqlite") -> Engine:
     """
     *Params*
         url: 需要URL转义，尤其是/，可以查阅unified tutorial create_engine部分

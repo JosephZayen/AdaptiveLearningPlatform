@@ -12,7 +12,7 @@ def gen_textbook(chapters_str: str, identity: str, textbook_name: str) -> InnerT
     """
     chapters_index = [chapter_index for chapter_index in chapters_str.split(delimiter) if chapter_index.strip()]
     textbook_system_prompt = format_textbook_sysprompt(identity, textbook_name)
-    textbook = generate_book(chapters_index, textbook_name=textbook_name, sysprompt=textbook_system_prompt, reasoning_effort="high", extra_body=extra_body)
+    textbook = generate_book(chapters_index, textbook_name=textbook_name, sysprompt=textbook_system_prompt, model="deepseek-v4-pro", reasoning_effort="high", extra_body=extra_body)
     return textbook
 
 # TODO

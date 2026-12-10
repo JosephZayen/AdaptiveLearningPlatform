@@ -1,0 +1,30 @@
+<!-- paper | generator and viewer  -->
+
+{% extends "main/base.html" %}
+
+{% block title %}
+paper | generator and viewer
+{% endblock %}
+
+{% block css %}
+
+{% endblock %}
+
+
+{% block content %}
+<aside>
+  
+<aside>
+<main id="paper">
+  <!--file upload analysis (create paper based on zip files provided)-->
+  <div id="file-upload-section"></div>
+  <!-- delimiter divided textbook index analysis (parse text and create textbook) -->
+  <div id="textbook-index-section"></div>
+  
+</main>
+{% endblock %}
+
+
+{% block js %}
+<script src="{{url_for('paper_bp.static', filename='js/features/paper/main.mjs')}}" type="module"></script>
+{% endblock %}

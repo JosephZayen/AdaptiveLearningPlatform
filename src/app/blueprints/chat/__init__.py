@@ -1,3 +1,3 @@
-from .app import chat_bp
+from .app import create_chat_bp
 
 
