@@ -16,11 +16,10 @@ import traceback
 import json
 from .config import configs
 from app.types import AIInterfaceProtocol, ChatManagerProtocol
+from ..ai_interface import ai_interface
 
 SUCCESS = configs.get("success_status")
 FAILURE = configs.get("failure_status")
-
-ai_interface: AIInterfaceProtocol = current_app.extensions["ai_interface"]
 
 class ChatManager:
 
