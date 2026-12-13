@@ -80,8 +80,3 @@ controlPlane.init(options);
 board.loadFromBackEnd();
 // DOMContentLoaded end
 })
-
-
-
-
-

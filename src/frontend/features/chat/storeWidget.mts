@@ -8,17 +8,6 @@ export class StoreWidget implements StoreInterface {
 
     constructor(){
         this.data = {}
-        /* 已经废弃，找到了TS的类型声明替代
-        const annotation = `
-            data : {
-                chatId: {
-                    "msg-order": [msgId, 0, 1, 3, 4...],
-                    "msg-dict": {0: ..., 1: ..., 2: ...}
-                },
-                
-            }
-        `
-        */
     }
  
     //------------------------------------------------------------------

@@ -1,5 +1,10 @@
 **/.aider*
 
+*.egg-info
+
+# mypy
+*.mypy*
+
 #一些可能含隐私信息的玩意
 *.pdf
 *.docx

@@ -102,7 +102,7 @@ export class NetworkWidget implements NetworkInterface{
         )
     }
 
-
+    //发送chat_id，以及messages，进行全量更新（聊天栏目粒度）
     updateChat(chatId){
         const [chatOrder, msgDict] = this.getOrderAndDict(chatId);
         const JSONBody = mkUpdateBody(chatId, msgDict, this.todayStr);
