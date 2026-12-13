@@ -28,5 +28,8 @@ __pycache__
 
 node_modules/
 数据库原理与网站工程/
-/TODO-features.md
 
+
+#为了保证安全存储，设计思路暂时不忽略
+/TODO-features.md
+/TODO_OUTBOX.md
